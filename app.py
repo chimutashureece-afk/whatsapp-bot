@@ -5,7 +5,7 @@ import re
 app = Flask(__name__)
 
 # ─── CONFIG ────────────────────────────────────────────────────────────────────
-ACCESS_TOKEN = "EAAMNwqozioQBQwohgwbZAol5AJbj84BcIjZClMLM1bo0vUuMNfVsF6UwxggYRW10UYlK4dy3wZAa1nOzJ3CNlgTyvwVDI5OtoEyf1SCr5OeluU5ot0k4fOqcYFrDuvxrMJ2fmtclLptl4KtsmDkSwG5vZALVgh1ZAygRrfGRqnQ53b6PekZC6hZCsY7WyR4GMuW02RN2jGhAbGGh4sU7ZAoMMG5OrR2OTPx3tu7p3nCRxb7zZBrri79vHHUGoYZCJXrZASqOQ6WtCvzEyxx70KrZA7XWWMyM"
+ACCESS_TOKEN = "EAAMNwqozioQBQ2p2I8MlwSFzbZC3CJzjZAPKeSSdZBSaMO9ZAYjyJB1AK1iFTPhN4ZAEuRbYulRn93EYjitX58NIqCWPFMlY9YPrKZAh7XXQBXzK79r8npM0Vm4oUwEj6Auj5rJReXAtKsGh6AjYVUFpCwRwUCGNJdiHE27lti0hpH08P7dDZBYc2W6bHzNKjxyhgZDZD"
 PHONE_NUMBER_ID = "1035622649633259"
 VERIFY_TOKEN = "mytoken123"
 SALES_NUMBER = "+263718766312"
@@ -157,7 +157,7 @@ def menu_text():
 @app.route("/webhook", methods=["GET"])
 def verify():
     if request.args.get("hub.verify_token") == VERIFY_TOKEN:
-        return request.args.get("hub.challenge")
+        return request.args.get("hub.challenge"), 200  # ✅ Explicit 200 required by Meta
     return "error", 403
 
 @app.route("/webhook", methods=["POST"])
